@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-142644-2223-FridFibonacciOddPalindromicLengthThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write $u_n$ for the prefix of length $n$ of the Fibonacci word. For each $k\\in\\mathbb{N}$, let $M_k$ be the value of the Zeckendorf digit string $(100)^{2k}010$, where the exponent denotes repetition of the block $100$.\n\nFrid suggested that $M_k$ is eventually the least prefix length whose palindromic length exceeds $2k+1$. Does there exist $K\\in\\mathbb{N}$ such that for every $k\\ge K$ both conditions hold?\n\n$$\n\\operatorname{PL}(u_{M_k})>2k+1\n\\qquad\\text{and}\\qquad\n\\forall n\\in\\mathbb{N},\\quad n<M_k\\ \\Longrightarrow\\ \\operatorname{PL}(u_n)\\le 2k+1.\n$$",
+          "title": "Frid’s conjecture on the first Fibonacci prefix exceeding an odd palindrome budget",
+          "value": "An affirmative answer gives the first Fibonacci prefix exceeding each sufficiently large odd bound on the number of palindrome blocks. It identifies both the obstruction at the proposed length and the range of shorter prefixes that can still be decomposed within the bound."
+        },
+        "zh": {
+          "statement": "记 $u_n$ 为斐波那契词的长度为 $n$ 的前缀。对每个 $k\\in\\mathbb{N}$，令 $M_k$ 为 Zeckendorf 数码串 $(100)^{2k}010$ 的值，其中指数表示数码块 $100$ 的重复次数。\n\nFrid 推测，从某个 $k$ 起，$M_k$ 是回文长度超过 $2k+1$ 的最短前缀的长度。是否存在 $K\\in\\mathbb{N}$，使得对每个 $k\\ge K$，以下两个条件都成立？\n\n$$\n\\operatorname{PL}(u_{M_k})>2k+1\n\\qquad\\text{且}\\qquad\n\\forall n\\in\\mathbb{N},\\quad n<M_k\\ \\Longrightarrow\\ \\operatorname{PL}(u_n)\\le 2k+1.\n$$",
+          "title": "Frid 关于首个超过奇数回文块预算的斐波那契词前缀的猜想",
+          "value": "若猜想成立，对每个充分大的奇数预算都能确定首个越界的斐波那契词前缀。这同时确定在哪个长度无法在预算内分解，以及此前哪些长度仍可在预算内分解。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anna E. Frid"
+        ],
+        "locator": "Printed page twelve, final paragraph before the references, immediately after Conjecture Two.",
+        "path": "README.md",
+        "prior_credit": "Anna E. Frid suggested the eventual threshold for odd budgets. After Proposition Two, she credits M. Bucci and G. Richomme with the initial cases of the least prefix length.",
+        "revision": "aee3ac11e53510d161c05333f7684e8566d54739",
+        "sha256": "fbedfeff02322b4989f6b609821a5b1711fd11af09cf85d900f184ba33269504"
+      },
+      "state": "preparing",
+      "target_digest": "21a0cbd47d81c40558c177faac569b97c28dcb232137be86c53ff70621cc944a"
+    }
+  }
 }
