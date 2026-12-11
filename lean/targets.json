@@ -24,6 +24,30 @@
           "value": "若猜想成立，对每个充分大的奇数预算都能确定首个越界的斐波那契词前缀。这同时确定在哪个长度无法在预算内分解，以及此前哪些长度仍可在预算内分解。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero length is the empty prefix and its decomposition is the empty list. The candidate at zero has value two, while the two later small odd cases in Proposition Two illustrate why the eventual cutoff must be retained.",
+        "correspondence": {
+          "conclusion": "At the proposed length the palindromic length exceeds that odd budget, and at every smaller length it stays within the budget. This is the least failing length.",
+          "correspondence": "The two budget comparisons translate into the nonexistence of a bounded decomposition and the existence of a bounded decomposition for all smaller prefixes. The cutoff is an existential outside all subsequent universal quantifiers.",
+          "definitions": "Printed pages nine to eleven define palindromic length, the Fibonacci word starting with a, and the Fibonacci numeration with lowest weights one and two. The frozen target implements all three with Boolean lists, shifted Fibonacci weights and ordered palindrome factorizations.",
+          "hypotheses": "The natural-number parameter is subject only to the eventual cutoff. The Fibonacci word and Zeckendorf digit pattern are fixed and the number of allowed blocks is the corresponding odd budget.",
+          "reviewer": "site-review-xM9cZq3QCvLuJBOjseGA2PKgz0pVJXc_gP6HDZbBMXU",
+          "scope": "The abstract describes shortest prefixes, Proposition Two lists least failures, and Proposition Three addresses shorter prefixes for even budgets. The final paragraph proposes the analogous odd critical length starting at some parameter. This is a separate tentative original conjecture.",
+          "source_statement": "Frid, Representations of palindromes in the Fibonacci word, Numeration 2018, printed page twelve, final paragraph before the references, tentatively proposes the eventual critical length for an odd number of palindrome blocks."
+        },
+        "dependencies": "The frozen target imports Mathlib and builds all relevant words, digits and budget predicates explicitly. The fixed repository proof of Conjecture Two concerns the even-budget family and is separate evidence with no settlement of this target.",
+        "domains": "The parameter, cutoff, lengths and digit weights are natural numbers including zero. Words are finite lists over the two-letter alphabet, with false encoding a and true encoding b. A decomposition is an ordered list of nonempty palindrome words.",
+        "evidence": {
+          "audit_sha256": "e6c1f5b2e08faf7e45f93ba7bb257dc82c496ae1e6dfdd70ba1094efd15e4b52",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32e4c6e4841f41ca731351914209333089694fa928339ad31dff7e2ebde848f5"
+        },
+        "nonvacuity": "For every natural cutoff there are infinitely many greater or equal natural parameters. Each produces a positive candidate length and a finite Fibonacci prefix of exactly that length. Thus both the strict obstruction and shorter-prefix bounds impose genuine conditions.",
+        "preparer": "site-publication-aee3ac11e53510d161c05333f7684e8566d54739",
+        "reviewer": "site-review-xM9cZq3QCvLuJBOjseGA2PKgz0pVJXc_gP6HDZbBMXU",
+        "source_sha256": "fbedfeff02322b4989f6b609821a5b1711fd11af09cf85d900f184ba33269504",
+        "target_digest": "21a0cbd47d81c40558c177faac569b97c28dcb232137be86c53ff70621cc944a"
+      },
       "source": {
         "authors": [
           "Anna E. Frid"
@@ -34,7 +58,7 @@
         "revision": "aee3ac11e53510d161c05333f7684e8566d54739",
         "sha256": "fbedfeff02322b4989f6b609821a5b1711fd11af09cf85d900f184ba33269504"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "21a0cbd47d81c40558c177faac569b97c28dcb232137be86c53ff70621cc944a"
     }
   }

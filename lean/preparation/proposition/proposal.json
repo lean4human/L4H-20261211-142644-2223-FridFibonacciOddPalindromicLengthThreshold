@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Fibonacci word is the limit obtained by iterating the substitution $a\\mapsto ab$, $b\\mapsto a$ from $a$. All prefixes start at its first letter.",
+      "id": "fibonacci-prefix",
+      "lean_fragment": "  let fibPrefix : ℕ → List Bool := fun n =>\n    (Nat.rec (motive := fun _ => List Bool) [false]\n      (fun _ word => word.flatMap (fun letter => if letter then [false] else [false, true]))\n      n).take n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A digit string $d_m\\cdots d_0$ is read with the highest weight on the left and represents $\\sum_{i=0}^{m}d_i F_i$, where $F_0=1$, $F_1=2$, and $F_{i+2}=F_{i+1}+F_i$.",
+      "id": "zeckendorf-weights",
+      "lean_fragment": "  let oddLength : ℕ → ℕ := fun k =>\n    let digits : List ℕ := (List.replicate (2 * k) [1, 0, 0]).flatten ++ [0, 1, 0]\n    (digits.reverse.foldl\n      (fun (state : ℕ × ℕ) digit =>\n        (state.1 + digit * Nat.fib (state.2 + 2), state.2 + 1))\n      (0, 0)).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k\\in\\mathbb{N}$, let $M_k$ be the value of the Zeckendorf digit string $(100)^{2k}010$, where the exponent denotes repetition of the block $100$.",
+      "id": "odd-numeral",
+      "lean_fragment": "  let oddLength : ℕ → ℕ := fun k =>\n    let digits : List ℕ := (List.replicate (2 * k) [1, 0, 0]).flatten ++ [0, 1, 0]\n    (digits.reverse.foldl\n      (fun (state : ℕ × ℕ) digit =>\n        (state.1 + digit * Nat.fib (state.2 + 2), state.2 + 1))\n      (0, 0)).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The palindromic length $\\operatorname{PL}(u)$ is the minimum number of nonempty palindromes whose concatenation is $u$. The empty prefix has palindromic length zero.",
+      "id": "palindromic-length",
+      "lean_fragment": "  let withinBudget : List Bool → ℕ → Prop := fun word budget =>\n    ∃ pieces : List (List Bool),\n      pieces.flatten = word ∧ pieces.length ≤ budget ∧\n        ∀ piece ∈ pieces, piece ≠ [] ∧ piece.reverse = piece",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Frid suggested that $M_k$ is eventually the least prefix length whose palindromic length exceeds $2k+1$. Does there exist $K\\in\\mathbb{N}$ such that for every $k\\ge K$ both conditions hold?",
+      "id": "eventual-cutoff",
+      "lean_fragment": "  ∃ cutoff : ℕ, ∀ k : ℕ, cutoff ≤ k →\n    (¬ withinBudget (fibPrefix (oddLength k)) (2 * k + 1)) ∧\n      ∀ n : ℕ, n < oddLength k → withinBudget (fibPrefix n) (2 * k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{PL}(u_{M_k})>2k+1",
+      "id": "candidate-obstruction",
+      "lean_fragment": "(¬ withinBudget (fibPrefix (oddLength k)) (2 * k + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\forall n\\in\\mathbb{N},\\quad n<M_k\\ \\Longrightarrow\\ \\operatorname{PL}(u_n)\\le 2k+1.",
+      "id": "all-shorter-prefixes",
+      "lean_fragment": "∀ n : ℕ, n < oddLength k → withinBudget (fibPrefix n) (2 * k + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aee3ac11e53510d161c05333f7684e8566d54739",
+  "reading": {
+    "en": {
+      "contribution": "This registration makes the tentative eventual odd-budget threshold precise. An affirmative solution must exclude every decomposition within the budget at the proposed length and supply decompositions within the same budget for every shorter prefix.",
+      "credit": "Anna E. Frid suggested this eventual odd-budget threshold in the final paragraph of her Numeration 2018 contribution. Frid credits M. Bucci and G. Richomme with the initial shortest-prefix cases after Proposition Two. The recorded formal proof of the neighboring even-budget conjecture concerns a different prefix family.",
+      "motivation": "Frid studies how many palindrome blocks are needed to form prefixes of the Fibonacci word. A formula for the earliest failure of an odd budget would describe the growth of its palindromic length more precisely.",
+      "statement": "Write $u_n$ for the prefix of length $n$ of the Fibonacci word. For each $k\\in\\mathbb{N}$, let $M_k$ be the value of the Zeckendorf digit string $(100)^{2k}010$, where the exponent denotes repetition of the block $100$.\n\nFrid suggested that $M_k$ is eventually the least prefix length whose palindromic length exceeds $2k+1$. Does there exist $K\\in\\mathbb{N}$ such that for every $k\\ge K$ both conditions hold?\n\n$$\n\\operatorname{PL}(u_{M_k})>2k+1\n\\qquad\\text{and}\\qquad\n\\forall n\\in\\mathbb{N},\\quad n<M_k\\ \\Longrightarrow\\ \\operatorname{PL}(u_n)\\le 2k+1.\n$$",
+      "title": "Frid’s conjecture on the first Fibonacci prefix exceeding an odd palindrome budget"
+    },
+    "zh": {
+      "contribution": "本题将原文末段的最终临界长度推测明确化。肯定解答既须排除候选长度处预算内的所有分解，也须证明每个更短前缀均可在同一预算内分解。",
+      "credit": "Anna E. Frid 在 Numeration 2018 的会议论文最后一段提出奇数预算的最终临界长度推测。她在命题二后将若干最短前缀的初值归功于 M. Bucci 和 G. Richomme。已登记的偶数预算猜想形式化证明对应另一族前缀。",
+      "motivation": "Frid 研究斐波那契词各前缀所需的最少回文块数。确定奇数预算首次越界的长度，能够更精确地描述前缀回文长度的增长。",
+      "statement": "记 $u_n$ 为斐波那契词的长度为 $n$ 的前缀。对每个 $k\\in\\mathbb{N}$，令 $M_k$ 为 Zeckendorf 数码串 $(100)^{2k}010$ 的值，其中指数表示数码块 $100$ 的重复次数。\n\nFrid 推测，从某个 $k$ 起，$M_k$ 是回文长度超过 $2k+1$ 的最短前缀的长度。是否存在 $K\\in\\mathbb{N}$，使得对每个 $k\\ge K$，以下两个条件都成立？\n\n$$\n\\operatorname{PL}(u_{M_k})>2k+1\n\\qquad\\text{且}\\qquad\n\\forall n\\in\\mathbb{N},\\quad n<M_k\\ \\Longrightarrow\\ \\operatorname{PL}(u_n)\\le 2k+1.\n$$",
+      "title": "Frid 关于首个超过奇数回文块预算的斐波那契词前缀的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-142644-2223-FridFibonacciOddPalindromicLengthThreshold",
+  "review_scope": {
+    "boundary_cases": "Zero length is the empty prefix and its decomposition is the empty list. The candidate at zero has value two, while the two later small odd cases in Proposition Two illustrate why the eventual cutoff must be retained.",
+    "correspondence": {
+      "conclusion": "At the proposed length the palindromic length exceeds that odd budget, and at every smaller length it stays within the budget. This is the least failing length.",
+      "correspondence": "The two budget comparisons translate into the nonexistence of a bounded decomposition and the existence of a bounded decomposition for all smaller prefixes. The cutoff is an existential outside all subsequent universal quantifiers.",
+      "definitions": "Printed pages nine to eleven define palindromic length, the Fibonacci word starting with a, and the Fibonacci numeration with lowest weights one and two. The frozen target implements all three with Boolean lists, shifted Fibonacci weights and ordered palindrome factorizations.",
+      "hypotheses": "The natural-number parameter is subject only to the eventual cutoff. The Fibonacci word and Zeckendorf digit pattern are fixed and the number of allowed blocks is the corresponding odd budget.",
+      "reviewer": "site-review-xM9cZq3QCvLuJBOjseGA2PKgz0pVJXc_gP6HDZbBMXU",
+      "scope": "The abstract describes shortest prefixes, Proposition Two lists least failures, and Proposition Three addresses shorter prefixes for even budgets. The final paragraph proposes the analogous odd critical length starting at some parameter. This is a separate tentative original conjecture.",
+      "source_statement": "Frid, Representations of palindromes in the Fibonacci word, Numeration 2018, printed page twelve, final paragraph before the references, tentatively proposes the eventual critical length for an odd number of palindrome blocks."
+    },
+    "dependencies": "The frozen target imports Mathlib and builds all relevant words, digits and budget predicates explicitly. The fixed repository proof of Conjecture Two concerns the even-budget family and is separate evidence with no settlement of this target.",
+    "domains": "The parameter, cutoff, lengths and digit weights are natural numbers including zero. Words are finite lists over the two-letter alphabet, with false encoding a and true encoding b. A decomposition is an ordered list of nonempty palindrome words.",
+    "nonvacuity": "For every natural cutoff there are infinitely many greater or equal natural parameters. Each produces a positive candidate length and a finite Fibonacci prefix of exactly that length. Thus both the strict obstruction and shorter-prefix bounds impose genuine conditions.",
+    "preparer": "site-publication-aee3ac11e53510d161c05333f7684e8566d54739",
+    "reviewer": "site-review-xM9cZq3QCvLuJBOjseGA2PKgz0pVJXc_gP6HDZbBMXU",
+    "source_sha256": "fbedfeff02322b4989f6b609821a5b1711fd11af09cf85d900f184ba33269504",
+    "target_digest": "21a0cbd47d81c40558c177faac569b97c28dcb232137be86c53ff70621cc944a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anna E. Frid"
+    ],
+    "locator": "Printed page twelve, final paragraph before the references, immediately after Conjecture Two.",
+    "path": "README.md",
+    "prior_credit": "Anna E. Frid suggested the eventual threshold for odd budgets. After Proposition Two, she credits M. Bucci and G. Richomme with the initial cases of the least prefix length.",
+    "revision": "aee3ac11e53510d161c05333f7684e8566d54739",
+    "sha256": "fbedfeff02322b4989f6b609821a5b1711fd11af09cf85d900f184ba33269504"
+  },
+  "source_digest": "fbedfeff02322b4989f6b609821a5b1711fd11af09cf85d900f184ba33269504",
+  "sources": {
+    "README.md": {
+      "sha256": "fbedfeff02322b4989f6b609821a5b1711fd11af09cf85d900f184ba33269504"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let fibPrefix : ℕ → List Bool := fun n =>\n    (Nat.rec (motive := fun _ => List Bool) [false]\n      (fun _ word => word.flatMap (fun letter => if letter then [false] else [false, true]))\n      n).take n\n  let oddLength : ℕ → ℕ := fun k =>\n    let digits : List ℕ := (List.replicate (2 * k) [1, 0, 0]).flatten ++ [0, 1, 0]\n    (digits.reverse.foldl\n      (fun (state : ℕ × ℕ) digit =>\n        (state.1 + digit * Nat.fib (state.2 + 2), state.2 + 1))\n      (0, 0)).1\n  let withinBudget : List Bool → ℕ → Prop := fun word budget =>\n    ∃ pieces : List (List Bool),\n      pieces.flatten = word ∧ pieces.length ≤ budget ∧\n        ∀ piece ∈ pieces, piece ≠ [] ∧ piece.reverse = piece\n  ∃ cutoff : ℕ, ∀ k : ℕ, cutoff ≤ k →\n    (¬ withinBudget (fibPrefix (oddLength k)) (2 * k + 1)) ∧\n      ∀ n : ℕ, n < oddLength k → withinBudget (fibPrefix n) (2 * k + 1)\n",
+    "state": "preparing",
+    "target_digest": "21a0cbd47d81c40558c177faac569b97c28dcb232137be86c53ff70621cc944a"
+  },
+  "target_id": "proposition"
+}
